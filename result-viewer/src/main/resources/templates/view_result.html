@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${student.name}">Student Marksheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 p-6">
+
+<div class="bg-white shadow-xl rounded-xl w-full max-w-4xl p-8">
+    <!-- Header Section -->
+    <div class="flex justify-between items-start border-b pb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-blue-800">Student Marksheet</h1>
+            <p class="text-gray-600">Academic Year: 2024-25</p>
+
+            <div class="mt-4 text-sm text-gray-700 space-y-1">
+                <p><span class="font-semibold">Name:</span> <span th:text="${student.name}"></span></p>
+                <p><span class="font-semibold">Roll Number:</span> <span th:text="${student.rollNumber}">111</span></p>
+                <p><span class="font-semibold">Email:</span> <span th:text="${student.email}">boogeman@gmail.com</span></p>
+                <p><span class="font-semibold">Address:</span> <span th:text="${student.address}">Rasca roma</span></p>
+                <p><span class="font-semibold">School:</span> <span th:text="${student.schoolName}"></span></p>
+                <p><span class="font-semibold">Class:</span> <span th:text="${student.standard}"></span></p>
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="flex flex-col items-end text-sm text-gray-700 space-y-1">
+            <!-- Profile Photo at Top -->
+            <div class="w-24 h-24 border-2 border-dashed rounded-full flex items-center justify-center text-xs text-gray-500 mb-3">
+                <img src="https://www.pngall.com/wp-content/uploads/5/User-Profile-PNG-Free-Image.png"
+                     alt="Student Photo"
+                     class="w-full h-full object-cover rounded-full" />
+            </div>
+
+            <!-- Other details below photo -->
+            <p><span class="font-semibold">Date of Birth:</span> <span th:text="${student.dateOfBirth}"></span></p>
+            <p><span class="font-semibold">Gender:</span> <span th:text="${student.gender}"></span></p>
+            <p><span class="font-semibold">Father's Name:</span> <span th:text="${student.fatherName}"></span></p>
+        </div>
+    </div>
+
+    <!-- Marks Table -->
+    <div class="mt-6">
+        <h2 class="text-lg font-semibold text-gray-800 mb-3">Marks Obtained</h2>
+        <table class="w-full border border-gray-300 mt-6">
+            <thead class="bg-gray-200">
+            <tr>
+                <th class="px-4 py-2 border">Subject</th>
+                <th class="px-4 py-2 border">Marks Obtained</th>
+                <th class="px-4 py-2 border">Max Marks</th>
+                <th class="px-4 py-2 border">Grade</th>
+                <th class="px-4 py-2 border">Feedback</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="mark : ${marks}" class="text-center">
+                <td class="px-4 py-2 border" th:text="${mark.subjectName}"></td>
+                <td class="px-4 py-2 border" th:text="${mark.marks}"></td>
+                <td class="px-4 py-2 border" th:text="${mark.maxMarks}"></td>
+                <td class="px-4 py-2 border text-green-600 font-bold" th:text="${mark.grade}"></td>
+                <td class="px-4 py-2 border" th:text="${mark.feedback}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="mt-6 text-sm text-gray-700 space-y-1">
+        <p><span class="font-semibold">Total Marks:</span> <span th:text="${totalMarks}"></span><span th:text="${maxTotalMarks}"></span></p>
+        <p><span class="font-semibold">Percentage:</span> <span th:text="${percentage}"></span>%</p>
+        <p><span class="font-semibold">Result:</span> <span th:text="${passed ? 'Pass':'Fail'}"></span></p>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-6 border-t pt-4 text-center text-gray-500 text-xs">
+        Generated on: <span th:text="${#temporals.format(T(java.time.LocalDateTime).now(), 'yyyy-MM-dd HH:mm')}"></span>
+    </div>
+    <div class="flex justify-center gap-3 mt-3" >
+        <a th:href="@{'/view-result'}"
+           type="button"
+           class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br
+              focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800
+              font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">
+            View Another Result
+        </a>
+        <button  onclick="printResult()" type="button"
+                 class="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br
+                focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5
+                text-center me-2 mb-2">Print the result</button>
+    </div>
+</div>
+
+<script>
+    function printResult(){
+        window.print()
+    }
+</script>
+
+</body>
+</html>

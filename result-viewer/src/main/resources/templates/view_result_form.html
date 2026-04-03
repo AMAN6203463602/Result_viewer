@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Viewer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+<!-- Navbar -->
+<nav class="bg-white shadow-md fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex-shrink-0">
+                <a href="#" class="text-2xl font-bold text-indigo-600">Result Viewer</a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a th:href="@{'/'}" class="text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+                <a th:href="@{'/view-result'}" class="text-gray-700 hover:text-indigo-600 font-medium">View Result</a>
+                <a th:href="@{'/admin/add-result'}" class="text-gray-700 hover:text-indigo-600 font-medium">Add Result</a>
+                <a th:href="@{'/help'}" class="text-gray-700 hover:text-indigo-600 font-medium">Help</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-700 hover:text-indigo-600 focus:outline-none">
+                    <!-- Hamburger Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t shadow">
+        <a th:href="@{'/'}" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Home</a>
+        <a th:href="@{'/view-result'}" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">View Result</a>
+        <a th:href="@{'/admin/add-result'}" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Add Result</a>
+        <a th:href="@{'/help'}" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Help</a>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="flex items-center justify-center pt-32 px-4">
+    <div class="w-full max-w-md bg-white shadow-2xl rounded-2xl p-8">
+        <!-- Title -->
+        <h1 class="text-3xl font-bold text-center text-indigo-600">Result Viewer</h1>
+        <p class="mt-2 text-center text-gray-500">Enter your details to access your result</p>
+
+        <!-- Form -->
+        <form class="mt-6 space-y-5" th:action="@{'/view-result-action'}" th:object="${requestResultForm}" method="post">
+            <!-- Roll Number -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Roll Number</label>
+                <input   th:field="*{rollNumber}"  type="text" placeholder="Enter your roll number"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                <span class="text-red-700 p-2" th:if="${#fields.hasErrors('rollNumber')}" th:errors="*{rollNumber}"></span>
+            </div>
+
+            <!-- Date of Birth -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Date of Birth</label>
+                <input th:field="*{dateOfBirth}"
+                        type="date"
+                       class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                <span class="text-red-700 p-2" th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+                    class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-md">
+                View Result
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Script for mobile menu -->
+<script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Result viewer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="bg-gray-50 text-gray-900">
+<!-- Navbar -->
+<nav class="bg-white shadow-md fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-16">
+
+            <!-- Logo -->
+            <div class="flex-shrink-0">
+                <a href="#" class="text-2xl font-bold text-indigo-600">Result Viewer</a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a th:href="@{'/'}"  href="#" class="text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+                <a  th:href="@{'/view-result'}"href="#view" class="text-gray-700 hover:text-indigo-600 font-medium">View Result</a>
+                <a  th:href="@{'/admin/add-result'}"href="#add" class="text-gray-700 hover:text-indigo-600 font-medium">Add Result</a>
+                <a th:href="@{'/help'}"href="#help" class="text-gray-700 hover:text-indigo-600 font-medium">Help</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-700 hover:text-indigo-600 focus:outline-none">
+                    <!-- Hamburger Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t shadow">
+        <a href="#" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Home</a>
+        <a href="#view" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">View Result</a>
+        <a href="#add" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Add Result</a>
+        <a href="#help" class="block px-6 py-3 text-gray-700 hover:bg-gray-100">Help</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="bg-indigo-600 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-20 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to Result Viewer</h1>
+        <p class="text-lg md:text-xl mb-6">Your one-stop platform to view and manage student results easily.</p>
+        <a href="#features" class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold shadow hover:bg-gray-200">
+            Explore Features
+        </a>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-12">Features</h2>
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="p-6 bg-gray-100 rounded-xl shadow hover:shadow-lg transition">
+                <h3 class="text-xl font-semibold mb-2">Fast Result Search</h3>
+                <p>Find student results instantly using roll number or name.</p>
+            </div>
+            <div class="p-6 bg-gray-100 rounded-xl shadow hover:shadow-lg transition">
+                <h3 class="text-xl font-semibold mb-2">Detailed Reports</h3>
+                <p>Get comprehensive score reports with subject-wise breakdowns.</p>
+            </div>
+            <div class="p-6 bg-gray-100 rounded-xl shadow hover:shadow-lg transition">
+                <h3 class="text-xl font-semibold mb-2">Mobile Friendly</h3>
+                <p>Access results anytime, anywhere, on any device.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Action (CTA) Section -->
+<section class="bg-indigo-600 text-white py-16">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+        <p class="mb-6">Join thousands of students and schools already using Result Viewer.</p>
+        <a href="#signup" class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-semibold shadow hover:bg-gray-200">
+            Get Started
+        </a>
+    </div>
+</section>
+
+<!-- Testimonial Section -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-12">What Our Users Say</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow">
+                <p class="italic">"Result Viewer made it so easy for me to check my marks. Super fast!"</p>
+                <h4 class="mt-4 font-semibold">– Ananya, Student</h4>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <p class="italic">"Our school loves the platform. It saves us hours of manual work."</p>
+                <h4 class="mt-4 font-semibold">– Mr. Sharma, Teacher</h4>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow">
+                <p class="italic">"Mobile-friendly and reliable. Parents are very happy with it."</p>
+                <h4 class="mt-4 font-semibold">– Ritu, Parent</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-indigo-700 text-white text-center py-6">
+    <p>© 2025 Result Viewer. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
